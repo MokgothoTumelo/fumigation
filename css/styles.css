@@ -15,7 +15,6 @@
   --font: Arial, Helvetica, sans-serif;
   --page-gutter: 8%;
   --header-height: 76px;
-  --mobile-action-height: 68px;
 }
 
 /* 2. Base */
@@ -610,7 +609,7 @@ html.drawer-open { overflow: hidden; }
 @media (max-width: 640px) {
   .cart-fab {
     right: 14px;
-    bottom: calc(var(--mobile-action-height) + env(safe-area-inset-bottom) + 12px);
+    bottom: calc(env(safe-area-inset-bottom) + 14px);
   }
 
   .order-drawer {
@@ -942,9 +941,6 @@ html.drawer-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-/* 10. Mobile quick actions */
-.mobile-actions { display: none; }
-
 /* 11. Tablet layout */
 @media (max-width: 900px) {
   :root { --page-gutter: 6%; }
@@ -963,10 +959,6 @@ html.drawer-open { overflow: hidden; }
   :root { --header-height: 66px; }
 
   html { scroll-padding-top: calc(var(--header-height) + 6px); }
-
-  body {
-    padding-bottom: calc(var(--mobile-action-height) + env(safe-area-inset-bottom));
-  }
 
   .site-header {
     height: var(--header-height);
@@ -1108,38 +1100,6 @@ html.drawer-open { overflow: hidden; }
     font-size: 9px;
   }
 
-  .mobile-actions {
-    position: fixed;
-    z-index: 9;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 9px 5% calc(9px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border);
-    background: rgb(255 255 255 / 96%);
-    backdrop-filter: blur(8px);
-  }
-
-  .mobile-actions a {
-    display: flex;
-    min-height: 43px;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 12px;
-    border-radius: 4px;
-    background: var(--green);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .mobile-actions a + a {
-    background: var(--green-light);
-    color: var(--green-dark);
-  }
 }
 
 /* 13. Reduced-motion preference */
