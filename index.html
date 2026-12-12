@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#173d2a">
   <meta name="description" content="Burn Chemical offers pest control products and treatment enquiries. Order products or request a personal quotation on WhatsApp.">
   <title>Burn Chemical — A cleaner, pest-free home</title>
-  <link rel="stylesheet" href="css/styles.css?v=5">
-  <script src="js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=6">
+  <script src="js/main.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,23 +44,49 @@
     <section class="products section-pad" id="products">
       <div class="section-heading">
         <div><p class="eyebrow eyebrow-dark">PRODUCTS</p><h2>Available <em>sizes</em></h2></div>
-        <p class="heading-side">Choose a size, then order through WhatsApp. Message us to confirm availability.</p>
+        <p class="heading-side">Add the sizes you need, then send your order on WhatsApp. We’ll confirm availability.</p>
       </div>
       <div class="product-grid">
         <article class="product-card product-featured">
-          <div class="product-photo"><img src="images/product-spray.jpeg" alt="Small bottle of Burn Chemical product" loading="lazy"><span class="product-size">60 ML</span></div>
-          <div class="product-info"><div><h3>60 ml bottle</h3></div><div class="product-bottom"><strong>R50</strong><a class="order-link" href="https://wa.me/27673666047?text=Hi%20Burn%20Chemical%2C%20I%27d%20like%20to%20order%20the%2060ml%20product.%20Please%20confirm%20availability." target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a></div></div>
+          <div class="product-photo"><img src="images/product-spray.jpeg" alt="Small bottle of Burn Chemical product" loading="lazy"><span class="product-size">60 ML</span><span class="product-count" hidden></span></div>
+          <div class="product-info"><div><h3>60 ml bottle</h3></div><div class="product-bottom"><strong>R50</strong><button class="order-link" type="button" data-add="s60">Add to order <span aria-hidden="true">+</span></button></div></div>
         </article>
         <article class="product-card">
-          <div class="product-photo"><img src="images/product-set.jpeg" alt="Large container and small bottles of pest control product" loading="lazy"><span class="product-size">80 ML</span></div>
-          <div class="product-info"><div><h3>80 ml bottle</h3></div><div class="product-bottom"><strong>R80</strong><a class="order-link" href="https://wa.me/27673666047?text=Hi%20Burn%20Chemical%2C%20I%27d%20like%20to%20order%20the%2080ml%20product.%20Please%20confirm%20availability." target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a></div></div>
+          <div class="product-photo"><img src="images/product-set.jpeg" alt="Large container and small bottles of pest control product" loading="lazy"><span class="product-size">80 ML</span><span class="product-count" hidden></span></div>
+          <div class="product-info"><div><h3>80 ml bottle</h3></div><div class="product-bottom"><strong>R80</strong><button class="order-link" type="button" data-add="s80">Add to order <span aria-hidden="true">+</span></button></div></div>
         </article>
         <article class="product-card product-large">
-          <div class="product-photo"><img src="images/product-large-1.jpeg" alt="Large refill container of pest control product" loading="lazy"><span class="product-size">5 L</span></div>
-          <div class="product-info"><div><h3>5 litre container</h3></div><div class="product-bottom"><strong>R2,000</strong><a class="order-link" href="https://wa.me/27673666047?text=Hi%20Burn%20Chemical%2C%20I%27d%20like%20to%20order%20the%205L%20product.%20Please%20confirm%20availability." target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a></div></div>
+          <div class="product-photo"><img src="images/product-large-1.jpeg" alt="Large refill container of pest control product" loading="lazy"><span class="product-size">5 L</span><span class="product-count" hidden></span></div>
+          <div class="product-info"><div><h3>5 litre container</h3></div><div class="product-bottom"><strong>R2,000</strong><button class="order-link" type="button" data-add="l5">Add to order <span aria-hidden="true">+</span></button></div></div>
         </article>
       </div>
-      <p class="price-note">Prices shown are from the supplied flyer. Please confirm current pricing and availability on WhatsApp. Follow the product label for safe use.</p>
+      <div class="order-card" id="order-card" aria-labelledby="order-title">
+        <div class="order-main">
+          <h3 id="order-title">Build your order</h3>
+          <p class="order-sub">Choose how many of each size you need. Your order opens in WhatsApp, ready to send.</p>
+          <ul class="order-lines">
+            <li class="order-line" data-item="s60" data-price="50" data-name="60 ml bottle">
+              <div class="order-line-info"><strong>60 ml bottle</strong><span>R50 each</span></div>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one 60 ml bottle">−</button><output aria-live="polite" aria-label="60 ml bottle quantity">0</output><button type="button" data-step="1" aria-label="Add one 60 ml bottle">+</button></div>
+            </li>
+            <li class="order-line" data-item="s80" data-price="80" data-name="80 ml bottle">
+              <div class="order-line-info"><strong>80 ml bottle</strong><span>R80 each</span></div>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one 80 ml bottle">−</button><output aria-live="polite" aria-label="80 ml bottle quantity">0</output><button type="button" data-step="1" aria-label="Add one 80 ml bottle">+</button></div>
+            </li>
+            <li class="order-line" data-item="l5" data-price="2000" data-name="5 litre container">
+              <div class="order-line-info"><strong>5 litre container</strong><span>R2,000 each</span></div>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one 5 litre container">−</button><output aria-live="polite" aria-label="5 litre container quantity">0</output><button type="button" data-step="1" aria-label="Add one 5 litre container">+</button></div>
+            </li>
+          </ul>
+        </div>
+        <div class="order-summary">
+          <div class="order-total"><span>Estimated total</span><strong id="order-total">R0</strong></div>
+          <button class="button button-green order-submit" id="order-submit" type="button" disabled>Send order on WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="order-feedback" aria-live="polite">Add at least one item to send your order.</p>
+          <button class="clear-photos" id="order-clear" type="button" hidden>Clear order</button>
+        </div>
+      </div>
+      <p class="price-note">Prices may change. Message us to confirm current pricing and stock. Follow the product label for safe use.</p>
     </section>
 
     <section class="treatment-section" id="treatments">
@@ -110,4 +136,3 @@
   </footer>
 </body>
 </html>
-

@@ -119,3 +119,103 @@ quoteForm?.addEventListener('submit', async (event) => {
     : 'WhatsApp is opening with your request. Send it to Burn Chemical so they can prepare your quote for WhatsApp and email.';
 });
 
+
+/* Order builder */
+const orderLines = Array.from(document.querySelectorAll('.order-line'));
+const orderTotal = document.querySelector('#order-total');
+const orderSubmit = document.querySelector('#order-submit');
+const orderFeedback = document.querySelector('#order-feedback');
+const orderClear = document.querySelector('#order-clear');
+const MAX_QTY = 20;
+const quantities = {};
+
+orderLines.forEach((line) => { quantities[line.dataset.item] = 0; });
+
+function formatRand(amount) {
+  return `R${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+function renderOrder() {
+  let total = 0;
+  let count = 0;
+
+  orderLines.forEach((line) => {
+    const key = line.dataset.item;
+    const qty = quantities[key];
+    total += qty * Number(line.dataset.price);
+    count += qty;
+
+    line.querySelector('output').textContent = qty;
+    const [minus, plus] = line.querySelectorAll('.stepper button');
+    minus.disabled = qty === 0;
+    plus.disabled = qty >= MAX_QTY;
+
+    const badge = document.querySelector(`[data-add="${key}"]`)
+      ?.closest('.product-card')
+      ?.querySelector('.product-count');
+    if (badge) {
+      badge.hidden = qty === 0;
+      badge.textContent = `${qty} in order`;
+    }
+  });
+
+  orderTotal.textContent = formatRand(total);
+  orderSubmit.disabled = count === 0;
+  orderClear.hidden = count === 0;
+  orderFeedback.textContent = count === 0
+    ? 'Add at least one item to send your order.'
+    : 'Estimated total only. We’ll confirm availability and final pricing on WhatsApp.';
+}
+
+function changeQty(key, delta) {
+  if (!(key in quantities)) return;
+  quantities[key] = Math.min(MAX_QTY, Math.max(0, quantities[key] + delta));
+  renderOrder();
+}
+
+orderLines.forEach((line) => {
+  line.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => changeQty(line.dataset.item, Number(button.dataset.step)));
+  });
+});
+
+document.querySelectorAll('[data-add]').forEach((button) => {
+  button.addEventListener('click', () => {
+    changeQty(button.dataset.add, 1);
+    const original = button.firstChild.textContent;
+    button.firstChild.textContent = 'Added ✓ ';
+    setTimeout(() => { button.firstChild.textContent = original; }, 1200);
+  });
+});
+
+orderClear?.addEventListener('click', () => {
+  Object.keys(quantities).forEach((key) => { quantities[key] = 0; });
+  renderOrder();
+});
+
+orderSubmit?.addEventListener('click', () => {
+  const lines = orderLines
+    .filter((line) => quantities[line.dataset.item] > 0)
+    .map((line) => {
+      const qty = quantities[line.dataset.item];
+      const price = Number(line.dataset.price);
+      return `- ${qty} x ${line.dataset.name} (${formatRand(qty * price)})`;
+    });
+  if (!lines.length) return;
+
+  const total = orderLines.reduce((sum, line) => sum + quantities[line.dataset.item] * Number(line.dataset.price), 0);
+  const message = [
+    'Hi Burn Chemical, I would like to order:',
+    '',
+    ...lines,
+    '',
+    `Estimated total: ${formatRand(total)}`,
+    '',
+    'Please confirm availability and the final price.'
+  ].join('\n');
+
+  window.open(`https://wa.me/27673666047?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  orderFeedback.textContent = 'WhatsApp is opening with your order. Send the message to complete your request.';
+});
+
+renderOrder();

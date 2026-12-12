@@ -407,6 +407,135 @@ img {
   line-height: 1.5;
 }
 
+
+/* 6b. Order builder */
+button.order-link {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: right;
+}
+
+.product-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-count[hidden] { display: none; }
+
+.order-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  margin-top: 22px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.order-main h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.order-sub {
+  max-width: 460px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.order-lines {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.order-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.order-line-info { display: flex; flex-direction: column; }
+.order-line-info strong { font-size: 15px; }
+.order-line-info span { color: var(--muted); font-size: 13px; }
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cbd7cb;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.stepper button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) { background: var(--green-light); }
+.stepper button:disabled { color: #aab5ac; cursor: default; }
+
+.stepper output {
+  min-width: 36px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 7px;
+  background: var(--page);
+}
+
+.order-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.order-total span { color: var(--muted); font-size: 14px; }
+.order-total strong { color: var(--green-dark); font-size: 28px; letter-spacing: -0.02em; }
+
+.order-submit { width: 100%; }
+
+.order-submit:disabled {
+  background: #b9c6bb;
+  cursor: not-allowed;
+}
+
+.order-summary .clear-photos { align-self: flex-start; }
+.order-summary .clear-photos[hidden] { display: none; }
+
 /* 7. Treatment quote process */
 .treatment-section {
   display: grid;
@@ -829,6 +958,9 @@ img {
   }
 
   .order-link { font-size: 12px; }
+
+  .order-card { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+  .order-summary { padding: 16px; }
   .treatment-section { grid-template-columns: 1fr; gap: 24px; padding: 52px 6%; }
   .treatment-photo { height: 260px; }
   .treatment-copy h2 { font-size: 36px; }
@@ -899,4 +1031,3 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-
