@@ -126,6 +126,11 @@ const orderTotal = document.querySelector('#order-total');
 const orderSubmit = document.querySelector('#order-submit');
 const orderFeedback = document.querySelector('#order-feedback');
 const orderClear = document.querySelector('#order-clear');
+const cartOpen = document.querySelector('#cart-open');
+const cartClose = document.querySelector('#cart-close');
+const cartCount = document.querySelector('#cart-count');
+const orderDrawer = document.querySelector('#order-drawer');
+const orderOverlay = document.querySelector('#order-overlay');
 const MAX_QTY = 20;
 const quantities = {};
 
@@ -133,6 +138,22 @@ orderLines.forEach((line) => { quantities[line.dataset.item] = 0; });
 
 function formatRand(amount) {
   return `R${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+function openCart() {
+  orderOverlay.hidden = false;
+  orderDrawer.inert = false;
+  orderDrawer.classList.add('is-open');
+  document.documentElement.classList.add('drawer-open');
+  cartClose.focus();
+}
+
+function closeCart(returnFocus = true) {
+  orderDrawer.classList.remove('is-open');
+  orderDrawer.inert = true;
+  orderOverlay.hidden = true;
+  document.documentElement.classList.remove('drawer-open');
+  if (returnFocus && !cartOpen.hidden) cartOpen.focus();
 }
 
 function renderOrder() {
@@ -162,6 +183,8 @@ function renderOrder() {
   orderTotal.textContent = formatRand(total);
   orderSubmit.disabled = count === 0;
   orderClear.hidden = count === 0;
+  cartCount.textContent = count;
+  cartOpen.hidden = count === 0;
   orderFeedback.textContent = count === 0
     ? 'Add at least one item to send your order.'
     : 'Estimated total only. We’ll confirm availability and final pricing on WhatsApp.';
@@ -182,15 +205,25 @@ orderLines.forEach((line) => {
 document.querySelectorAll('[data-add]').forEach((button) => {
   button.addEventListener('click', () => {
     changeQty(button.dataset.add, 1);
-    const original = button.firstChild.textContent;
-    button.firstChild.textContent = 'Added ✓ ';
-    setTimeout(() => { button.firstChild.textContent = original; }, 1200);
+    const label = button.firstChild;
+    const original = label.textContent;
+    label.textContent = 'Added ';
+    setTimeout(() => { label.textContent = original; }, 1200);
   });
+});
+
+cartOpen?.addEventListener('click', openCart);
+cartClose?.addEventListener('click', () => closeCart());
+orderOverlay?.addEventListener('click', () => closeCart());
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && orderDrawer.classList.contains('is-open')) closeCart();
 });
 
 orderClear?.addEventListener('click', () => {
   Object.keys(quantities).forEach((key) => { quantities[key] = 0; });
   renderOrder();
+  closeCart(false);
 });
 
 orderSubmit?.addEventListener('click', () => {
