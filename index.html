@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173d2a">
   <meta name="description" content="Burn Chemical offers pest control products and treatment enquiries. Order products or request a personal quotation on WhatsApp.">
   <title>Burn Chemical — A cleaner, pest-free home</title>
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/styles.css?v=15">
   <script src="js/main.js?v=4" defer></script>
 </head>
 <body>
@@ -92,22 +92,37 @@
     </section>
 
     <section class="quote-section section-pad" id="quote-form">
-      <div class="quote-heading"><p class="eyebrow eyebrow-dark">REQUEST A QUOTE</p><h2>Tell us what’s<br><em>happening.</em></h2><p>Share your contact details and a short description of the pest problem. We’ll prepare your quote manually and send it by WhatsApp and email.</p><div class="quote-contact"><span>Want to message us directly?</span><a href="https://wa.me/27673666047" target="_blank" rel="noopener">WhatsApp 067 366 6047</a></div></div>
+      <div class="quote-heading"><p class="eyebrow eyebrow-dark">REQUEST A QUOTE</p><h2>Tell us what’s<br><em>happening.</em></h2><p>Share your contact details and a short description of the pest problem. We’ll prepare your quote manually and send it by WhatsApp and email.</p><div class="quote-contact"><span>Want to message us directly?</span><a href="https://wa.me/27673666047" target="_blank" rel="noopener">WhatsApp 067 366 6047</a></div><ul class="quote-points"><li>Quotes are prepared manually</li><li>Photos help us understand the problem</li><li>Sending a request does not book a treatment</li></ul></div>
       <form class="quote-form" id="quotation-form">
-        <div class="form-row"><label>Your name<input name="name" autocomplete="name" placeholder="e.g. Sam Mokoena" required></label><label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 067 123 4567" required></label></div>
-        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-        <div class="form-row"><label>Area / suburb<input name="location" autocomplete="address-level2" placeholder="Where is the property?" required></label><label>What pest have you noticed?<input name="pest" placeholder="e.g. cockroaches, or not sure" required></label></div>
-        <label>Tell us a little more<textarea name="details" rows="4" placeholder="Where are you seeing them? How long has it been happening?" required></textarea></label>
-        <div class="photo-field">
-          <label for="quote-photos">Add a photo <span>(optional)</span></label>
+        <div class="form-head">
+          <h3>Your quote request</h3>
+          <p>It only takes a minute. Fields marked <b>*</b> are required.</p>
+        </div>
+
+        <fieldset class="form-group">
+          <legend><span class="step-num">1</span> About you</legend>
+          <div class="form-row"><label><span class="label-text">Your name <b>*</b></span><input name="name" autocomplete="name" placeholder="e.g. Sam Mokoena" required></label><label><span class="label-text">WhatsApp number <b>*</b></span><input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 067 123 4567" required></label></div>
+          <label><span class="label-text">Email address <b>*</b></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend><span class="step-num">2</span> The problem</legend>
+          <div class="form-row"><label><span class="label-text">Area / suburb <b>*</b></span><input name="location" autocomplete="address-level2" placeholder="Where is the property?" required></label><label><span class="label-text">What pest have you noticed? <b>*</b></span><input name="pest" placeholder="e.g. cockroaches, or not sure" required></label></div>
+          <label><span class="label-text">Tell us a little more <b>*</b></span><textarea name="details" rows="4" placeholder="Where are you seeing them? How long has it been happening?" required></textarea></label>
+        </fieldset>
+
+        <fieldset class="form-group photo-field">
+          <legend><span class="step-num">3</span> Add a photo <span class="optional">(optional)</span></legend>
+          <label class="sr-only" for="quote-photos">Choose a photo of the pest or affected area</label>
           <input id="quote-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="photo-help">
           <p class="photo-help" id="photo-help">Choose a photo of the pest or affected area. If your device can’t share images directly, attach it in WhatsApp after the chat opens.</p>
           <div class="photo-selection" id="photo-selection" hidden>
             <div class="photo-preview" id="photo-preview" aria-live="polite"></div>
             <button class="clear-photos" id="clear-photos" type="button">Remove selected photos</button>
           </div>
-        </div>
-        <button class="button button-green submit-button" type="submit">Continue to WhatsApp</button>
+        </fieldset>
+
+        <button class="button button-green submit-button" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Continue to WhatsApp</button>
         <p class="form-feedback" id="form-feedback" aria-live="polite">Burn Chemical will review your request and prepare a quote to send by WhatsApp and email.</p>
       </form>
     </section>
