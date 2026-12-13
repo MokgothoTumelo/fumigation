@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#173d2a">
   <meta name="description" content="Burn Chemical offers pest control products and treatment enquiries. Order products or request a personal quotation on WhatsApp.">
   <title>Burn Chemical — A cleaner, pest-free home</title>
-  <link rel="stylesheet" href="css/styles.css?v=15">
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -158,6 +158,11 @@
           <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one 5 litre container">&minus;</button><output aria-live="polite" aria-label="5 litre container quantity">0</output><button type="button" data-step="1" aria-label="Add one 5 litre container">+</button></div>
         </li>
       </ul>
+      <div class="order-delivery">
+        <label for="order-location">Delivery location <b>*</b></label>
+        <textarea id="order-location" rows="2" autocomplete="street-address" placeholder="Street address, suburb and city" aria-describedby="order-location-help"></textarea>
+        <p id="order-location-help">Tell us where to deliver your order.</p>
+      </div>
       <div class="order-total"><span>Estimated total</span><strong id="order-total">R0</strong></div>
       <button class="button button-green order-submit" id="order-submit" type="button" disabled>Send order on WhatsApp</button>
       <p class="form-feedback" id="order-feedback" aria-live="polite">Add at least one item to send your order.</p>

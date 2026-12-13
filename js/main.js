@@ -126,6 +126,7 @@ const orderTotal = document.querySelector('#order-total');
 const orderSubmit = document.querySelector('#order-submit');
 const orderFeedback = document.querySelector('#order-feedback');
 const orderClear = document.querySelector('#order-clear');
+const orderLocation = document.querySelector('#order-location');
 const cartOpen = document.querySelector('#cart-open');
 const cartClose = document.querySelector('#cart-close');
 const cartCount = document.querySelector('#cart-count');
@@ -187,7 +188,7 @@ function renderOrder() {
   cartOpen.hidden = count === 0;
   orderFeedback.textContent = count === 0
     ? 'Add at least one item to send your order.'
-    : 'Estimated total only. We’ll confirm availability and final pricing on WhatsApp.';
+    : 'Estimated total only. We’ll confirm availability, delivery and final pricing on WhatsApp.';
 }
 
 function changeQty(key, delta) {
@@ -222,6 +223,8 @@ document.addEventListener('keydown', (event) => {
 
 orderClear?.addEventListener('click', () => {
   Object.keys(quantities).forEach((key) => { quantities[key] = 0; });
+  orderLocation.value = '';
+  orderLocation.classList.remove('is-invalid');
   renderOrder();
   closeCart(false);
 });
@@ -236,6 +239,15 @@ orderSubmit?.addEventListener('click', () => {
     });
   if (!lines.length) return;
 
+  const location = orderLocation.value.trim();
+  if (!location) {
+    orderLocation.classList.add('is-invalid');
+    orderFeedback.textContent = 'Please enter your delivery location before sending your order.';
+    orderLocation.focus();
+    return;
+  }
+  orderLocation.classList.remove('is-invalid');
+
   const total = orderLines.reduce((sum, line) => sum + quantities[line.dataset.item] * Number(line.dataset.price), 0);
   const message = [
     'Hi Burn Chemical, I would like to order:',
@@ -244,11 +256,17 @@ orderSubmit?.addEventListener('click', () => {
     '',
     `Estimated total: ${formatRand(total)}`,
     '',
-    'Please confirm availability and the final price.'
+    `Delivery location: ${location}`,
+    '',
+    'Please confirm availability, delivery and the final price.'
   ].join('\n');
 
   window.open(`https://wa.me/27673666047?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   orderFeedback.textContent = 'WhatsApp is opening with your order. Send the message to complete your request.';
+});
+
+orderLocation?.addEventListener('input', () => {
+  if (orderLocation.value.trim()) orderLocation.classList.remove('is-invalid');
 });
 
 renderOrder();
